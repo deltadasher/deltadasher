@@ -6,10 +6,10 @@ yo. i'm delta. i build wayland desktops, shaders, and apps that make my life eas
 
 ### stuff i made
 
-- **[Tonantzintla](https://github.com/deltadasher/Tonantzintla)** ([site](https://deltadasher.github.io/Tonantzintla/) · [Uranus](https://github.com/deltadasher/Tonantzintla/blob/Uranus/README.md)) — a whole desktop shell for wayland compositors, plus an extremely eccentric kde plasma theme
-- **[Undertow](https://github.com/deltadasher/Undertow)** — live webgl wallpapers for wayland (not gnome lmao)
-- **[Shellswitch](https://github.com/deltadasher/Shellswitch)** — TUI to swap desktop shells without nuking your setup and memorizing 40 commands
-- **[Murmur](https://github.com/deltadasher/murmur)** — a non-ai voice changer for games & discord with quick, clear, and active manipulation
+- **[Tonantzintla](https://github.com/deltadasher/Tonantzintla)** ([site](https://deltadasher.github.io/Tonantzintla/) · [Uranus](https://github.com/deltadasher/Tonantzintla/blob/Uranus/README.md)) - a whole desktop shell for wayland compositors, plus an extremely eccentric kde plasma theme
+- **[Undertow](https://github.com/deltadasher/Undertow)** - live webgl wallpapers for wayland (not gnome lmao)
+- **[Shellswitch](https://github.com/deltadasher/Shellswitch)** - TUI to swap desktop shells without nuking your setup and memorizing 40 commands
+- **[Murmur](https://github.com/deltadasher/murmur)** - a non-ai voice changer for games & discord with quick, clear, and active manipulation
 
 ---
 
