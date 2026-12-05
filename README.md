@@ -4,7 +4,7 @@
 
 <br>
 
-<code>ARCH</code>&nbsp; <code>OBARUN</code>&nbsp; <code>S6 / 66</code>&nbsp; <code>ENLIGHTENMENT</code>&nbsp; <code>MOKSHA</code>&nbsp; <code>WHY IS PID 1 DOING THAT</code>
+<code>ARCH</code>&nbsp; <code>WAYLAND</code>&nbsp; <code>NIRI</code>&nbsp; <code>QUICKSHELL</code>&nbsp; <code>RUST</code>&nbsp; <code>C++20</code>&nbsp; <code>ZERO TELEMETRY</code>
 
 </div>
 
@@ -12,109 +12,98 @@
 
 ```console
 $ whoami
-deltadasher — Linux enthusiast and habitual violator of intended use cases
+deltadasher — Linux desktop builder and habitual violator of intended use cases
 
 $ cat /etc/motd
-I like systems that start minimal, stay fast, and explain what they're doing.
-If a computer needs seventeen layers of abstraction to draw a window, I am
-going to become personally involved.
+I build desktop shells, shader engines, and suspiciously specific Linux tools
+because existing software annoyed me once and I took it personally.
+If a desktop needs seventeen layers of abstraction to draw a bar, I am getting involved.
 ```
+
+## `~/projects`
+
+| Project | Stack | What it is |
+| :--- | :--- | :--- |
+| **[Tonantzintla](https://github.com/deltadasher/Tonantzintla)** · [Site](https://deltadasher.github.io/Tonantzintla/) · [Uranus](https://github.com/deltadasher/Tonantzintla/blob/Uranus/README.md) | `QML` `Rust` `Python` `GLSL` | Fluid, zero-telemetry Quickshell desktop shell for Niri & Hyprland — configurable bar, orbital wallpaper browser, lock screen, media console, and a standalone KDE Plasma 6 theme (`Uranus`). |
+| **[Undertow](https://github.com/deltadasher/Undertow)** | `Rust` `Qt 6` `WebGL2` | Interactive WebGL2 & HTML wallpaper engine for `wlr-layer-shell` compositors (Plasma, Hyprland, Niri, Sway, River — *not GNOME*), with 22 presets compiled straight into the binary. |
+| **[Shellswitch](https://github.com/deltadasher/Shellswitch)** | `Rust` `Ratatui` | Transactional desktop-shell discovery and lifecycle switcher in a three-pane TUI — because swapping desktop shells shouldn't require a ritual sacrifice. |
+| **[Murmur](https://github.com/deltadasher/murmur)** | `C++20` `Qt 6` `PipeWire` | Real-time microphone voice-effects console for games, Discord, and OBS on Linux and Windows. |
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### `/proc/interests`
+### `/proc/stack`
 
 ```yaml
-init:
-  - s6
-  - 66
-  - anything_not_systemd
+compositors:
+  - niri
+  - hyprland
+  - kwin (plasma 6)
 
-desktop:
-  - Enlightenment
-  - Moksha
-  - lightweight_weirdness
+languages:
+  - QML / Qt 6 / GLSL
+  - Rust
+  - C++20
+  - Python
 
-obsessions:
-  - ricing
-  - dotfiles
-  - performance
-  - obscure_distros
-  - understanding_the_stack
+distros:
+  - Arch Linux
+  - Obarun (s6 / 66)
+  - not Artix (do not ask)
 ```
 
 </td>
 <td width="50%" valign="top">
 
-### `systemctl status delta.service`
+### `blackhole status --user delta`
 
 ```text
-Unit delta.service could not be found.
-
-Good.
-
-supervision: s6
-state:       experimenting
-uptime:      questionable
-bloat:       hunted for sport
-yak status:  being shaved
+user:           deltadasher
+telemetry:      0 bytes
+shell_count:    more than is medically advised
+memory_budget:  450 MB (enforced)
+bloat:          hunted for sport
+gnome_support:  no
+yak_status:     shaved to 0.5mm
 ```
 
 </td>
 </tr>
 </table>
 
-## `~/what-i-do`
-
-I mostly mess with **Arch and systemd-free Linux**, especially Obarun, s6/66,
-lightweight desktop environments, ricing, dotfiles, and performance optimization.
-
-This profile is where configurations escape containment: desktop experiments,
-aggressively specific scripts, questionable optimizations, and small projects I
-started because existing software annoyed me exactly once.
+## `git diff ~/taste`
 
 ```diff
-+ systems that are small, legible, fast, and honest
-+ desktops with personality
-+ tools that do one thing without founding a framework
-+ configurations refined far beyond reasonable necessity
++ desktops that feel alive without eating 2 GB of RAM at idle
++ shaders, orbital UI, and motion with actual physics behind it
++ transactional installers that clean up after themselves
++ tools that do one job without founding a startup
 
-- mystery daemons
+- mystery background daemons
 - abstraction lasagna
-- 900 MB applications that display six buttons
-- minimalism that makes the machine miserable to use
-```
-
-## `tail -f /var/log/current-obsessions`
-
-```text
-[ACTIVE] pushing s6/66 further on a daily-driver desktop
-[ACTIVE] treating Enlightenment and Moksha as serious environments
-[ACTIVE] finding Linux distributions assembled by approximately four people
-[ACTIVE] making desktops lighter without reducing them to a gray rectangle
-[QUEUED] whatever breaks next
+- 900 MB Electron apps that render six buttons
+- "minimalism" that makes the machine miserable to use
 ```
 
 <details>
-<summary><strong>Open the forbidden configuration file</strong></summary>
+<summary><strong>Open the forbidden dotfiles loop</strong></summary>
 
 <br>
 
 ```sh
 #!/bin/sh
 
-while computer_is_annoying; do
-    understand_the_problem
-    remove_unnecessary_layer
-    write_suspiciously_specific_tool
-    rice_it
+while desktop_is_mildly_annoying; do
+    read_the_wayland_protocol
+    delete_unnecessary_layer
+    write_entire_shell_instead_of_changing_one_setting
+    tune_bezier_curves_for_four_hours
 done
 ```
 
 > The goal is not to use the fewest resources possible.  
-> The goal is to know where the resources went.
+> The goal is to know where every megabyte went.
 
 </details>
 
@@ -123,10 +112,9 @@ done
 <div align="center">
 
 ```text
-start minimal  ::  understand the system  ::  add only what earns its place
+start minimal  ::  understand the stack  ::  make it fluid
 ```
 
-<sub>If it was not meant to do that, the documentation should have been more explicit.</sub>
+<sub>If it wasn't meant to do that, the protocol spec should have been more explicit.</sub>
 
 </div>
-

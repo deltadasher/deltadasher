@@ -1,57 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-labelledby="title desc">
   <title id="title">DeltaDasher terminal boot sequence</title>
-  <desc id="desc">Animated green terminal banner introducing DeltaDasher</desc>
+  <desc id="desc">Animated dark terminal banner with orbital black hole emblem introducing DeltaDasher</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#050807"/>
-      <stop offset="0.55" stop-color="#09110d"/>
-      <stop offset="1" stop-color="#030504"/>
+      <stop offset="0" stop-color="#07090c"/>
+      <stop offset="0.55" stop-color="#0c1116"/>
+      <stop offset="1" stop-color="#050709"/>
     </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#e8a44a" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#e8a44a" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#e8a44a" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000" opacity=".2"/>
+      <rect width="4" height="2" fill="#000" opacity=".22"/>
     </pattern>
     <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="3" result="blur"/>
       <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="screen"><rect x="28" y="28" width="1144" height="274" rx="8"/></clipPath>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="screen"><rect x="24" y="24" width="1152" height="292" rx="9"/></clipPath>
     <style>
-      .mono{font-family:'JetBrains Mono','Fira Code','DejaVu Sans Mono',monospace}
-      .dim{fill:#4f7d61}.green{fill:#76ff9f}.white{fill:#d9ffe3}
-      .line{opacity:0;animation:show .15s linear forwards}
+      .mono{font-family:'JetBrains Mono','Fira Code','DejaVu Sans Mono',ui-monospace,monospace}
+      .dim{fill:#6a7c88}.muted{fill:#485661}.green{fill:#6df0a0}.amber{fill:#f0b35e}.white{fill:#edf2f7}
+      .line{opacity:0;animation:show .14s linear forwards}
       @keyframes show{to{opacity:1}}
       @keyframes blink{0%,45%{opacity:1}50%,100%{opacity:0}}
       @keyframes pulse{0%,100%{opacity:.45}50%{opacity:1}}
-      @keyframes sweep{from{transform:translateY(-320px)}to{transform:translateY(340px)}}
+      @keyframes sweep{from{transform:translateY(-340px)}to{transform:translateY(360px)}}
+      @keyframes orbitFloat{0%,100%{transform:translateY(0px) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
     </style>
   </defs>
 
-  <rect width="1200" height="330" rx="15" fill="url(#bg)"/>
-  <rect x="14" y="14" width="1172" height="302" rx="12" fill="none" stroke="#294b34" stroke-width="2"/>
-  <circle cx="43" cy="43" r="5" fill="#ff5f57"/>
-  <circle cx="61" cy="43" r="5" fill="#febc2e"/>
-  <circle cx="79" cy="43" r="5" fill="#28c840"/>
-  <text x="600" y="47" text-anchor="middle" class="mono dim" font-size="13">tty1 — delta@unknown</text>
+  <rect width="1200" height="340" rx="16" fill="url(#bg)"/>
+  <rect x="14" y="14" width="1172" height="312" rx="12" fill="none" stroke="#22303a" stroke-width="1.5"/>
+
+  <circle cx="42" cy="42" r="5" fill="#ff5f57"/>
+  <circle cx="60" cy="42" r="5" fill="#febc2e"/>
+  <circle cx="78" cy="42" r="5" fill="#28c840"/>
+  <text x="600" y="46" text-anchor="middle" class="mono muted" font-size="13">tty1 — delta@archlinux · wayland/niri</text>
 
   <g clip-path="url(#screen)">
-    <g class="mono" font-size="16">
-      <text x="48" y="82" class="line dim" style="animation-delay:.15s">[    0.000000] Booting DELTA/OS on x86_64...</text>
-      <text x="48" y="108" class="line dim" style="animation-delay:.55s">[    0.000013] Loading unnecessary opinions</text>
-      <text x="410" y="108" class="line green" style="animation-delay:.85s">[  OK  ]</text>
-      <text x="48" y="134" class="line dim" style="animation-delay:1.05s">[    0.006600] Starting supervision tree</text>
-      <text x="410" y="134" class="line green" style="animation-delay:1.35s">[  66  ]</text>
-      <text x="48" y="160" class="line dim" style="animation-delay:1.55s">[    0.013370] Detecting systemd</text>
-      <text x="410" y="160" class="line green" style="animation-delay:1.85s">[ NONE ]</text>
+    <!-- Ambient orbital glow & Wabi-Sabi black hole mark -->
+    <circle cx="985" cy="176" r="155" fill="url(#amberHalo)"/>
+    <g transform="translate(985 176) scale(0.76)" opacity="0.32">
+      <g style="animation:orbitFloat 9s ease-in-out infinite">
+        <path d="M-151 59C-119 33-91 5-75-37C-54-91 5-109 57-78C84-62 92-35 112-24C130-14 156-19 164-6C175 13 142 33 113 48C58 76-9 93-74 98C-120 101-167 92-168 75C-169 68-160 63-151 59Z" fill="#e8a44a" filter="url(#softGlow)"/>
+        <path d="M-49-56C-16-77 34-72 62-43C82-21 83 12 68 39C49 72 5 82-37 73C-69 66-79 36-75 5C-72-24-63-47-49-56Z" fill="#07090c"/>
+        <path d="M-160 68C-90 90 0 82 81 51C113 39 141 25 161 7C145 36 112 56 76 71C-4 104-98 112-160 88C-171 83-171 74-160 68Z" fill="#f0b35e"/>
+        <path d="M-21 112C16 132 59 129 86 96C73 133 27 151-35 120Z" fill="#e8a44a" opacity="0.8"/>
+      </g>
     </g>
 
-    <text x="48" y="217" class="mono white line" font-size="38" font-weight="700" letter-spacing="5" filter="url(#glow)" style="animation-delay:2.1s">DELTA//DASHER</text>
-    <text x="51" y="251" class="mono green line" font-size="16" letter-spacing="2" style="animation-delay:2.45s">OPERATING OUTSIDE DOCUMENTED PARAMETERS</text>
-    <text x="51" y="284" class="mono dim line" font-size="14" style="animation-delay:2.75s">delta@machine:~$ make it do the weird thing</text>
-    <rect x="427" y="270" width="10" height="18" fill="#76ff9f" style="animation:blink 1s step-end infinite;animation-delay:2.9s"/>
+    <!-- Boot sequence -->
+    <g class="mono" font-size="15.5">
+      <text x="48" y="84" class="line dim" style="animation-delay:.12s">[&#160;&#160;0.000000] Booting DELTA/OS on x86_64 (Arch · Wayland)...</text>
+      <text x="48" y="110" class="line dim" style="animation-delay:.48s">[&#160;&#160;0.000404] Scanning for telemetry &amp; mystery daemons</text>
+      <text x="580" y="110" class="line green" style="animation-delay:.76s">[&#160;NONE&#160;]</text>
+      <text x="48" y="136" class="line dim" style="animation-delay:.96s">[&#160;&#160;0.001337] Loading unnecessary desktop opinions</text>
+      <text x="580" y="136" class="line amber" style="animation-delay:1.24s">[&#160;&#160;OK&#160;&#160;]</text>
+      <text x="48" y="162" class="line dim" style="animation-delay:1.44s">[&#160;&#160;0.004200] Spawning Quickshell + Rust + C++20</text>
+      <text x="580" y="162" class="line green" style="animation-delay:1.72s">[&#160;LIVE&#160;]</text>
+    </g>
 
-    <rect x="28" y="-320" width="1144" height="90" fill="#76ff9f" opacity=".035" style="animation:sweep 5s linear infinite"/>
-    <rect x="28" y="28" width="1144" height="274" fill="url(#scan)" opacity=".55"/>
+    <!-- Brand & prompt -->
+    <text x="48" y="224" class="mono white line" font-size="40" font-weight="700" letter-spacing="5" filter="url(#glow)" style="animation-delay:1.95s">DELTA//DASHER</text>
+    <text x="51" y="256" class="mono amber line" font-size="15.5" letter-spacing="2.2" style="animation-delay:2.28s">OPERATING OUTSIDE DOCUMENTED PARAMETERS</text>
+    <text x="51" y="292" class="mono dim line" font-size="14" style="animation-delay:2.55s">delta@archlinux:~$ blackhole start --no-bloat</text>
+    <rect x="436" y="278" width="9" height="17" fill="#6df0a0" style="animation:blink 1s step-end infinite;animation-delay:2.7s"/>
+
+    <!-- CRT sweep & scanlines -->
+    <rect x="24" y="-340" width="1152" height="84" fill="#6df0a0" opacity=".028" style="animation:sweep 6s linear infinite"/>
+    <rect x="24" y="24" width="1152" height="292" fill="url(#scan)" opacity=".45"/>
   </g>
 
-  <text x="1147" y="297" text-anchor="end" class="mono green" font-size="11" style="animation:pulse 2s ease-in-out infinite">● LIVE</text>
+  <text x="1148" y="304" text-anchor="end" class="mono green" font-size="11" style="animation:pulse 2.2s ease-in-out infinite">● LIVE · 0B TELEMETRY</text>
 </svg>
